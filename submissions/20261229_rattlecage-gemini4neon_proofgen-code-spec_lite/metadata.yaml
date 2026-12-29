@@ -1,0 +1,139 @@
+format_version: 1
+submission_id: 20261229_rattlecage-gemini4neon_proofgen-code-spec_lite
+submitted_on: '2026-12-29'
+system:
+  name: Rattlecage Agent
+  version: '2026-12-29'
+  release_url: null
+  category: agent
+  team: offlineartisan
+  organization: null
+  logo: null
+  authors:
+  - offlineartisan
+  contact: https://github.com/offlineartisan
+  description: Autonomous cleanroom Verus proof-synthesis agent running Gemini 4 Neon
+    (high reasoning effort) in T3 Code / Antigravity harness with iterative lynette
+    + verus --no-cheating --rlimit 100000 verifier feedback.
+  report_url: null
+  source_url: https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd
+  source_availability: public
+  models:
+  - id: gemini-4-neon
+    name: Gemini 4 Neon
+    role: Primary proof synthesis and verifier-guided repair agent
+    settings:
+      reasoning_effort: high
+      harness: T3 Code / Antigravity
+experiment:
+  task: ProofGen
+  input_mode: code_spec
+  input_description: Each agent received only the unmodified benchmarks/verus/problems/<family>/<problem>/code_spec.rs
+    file copied into an isolated cleanroom inputs/ directory (zero access to verified.rs,
+    description.md, submissions/, or testcases).
+  independent_runs: 1
+  attempts_per_problem_per_run: 1
+  attempt_definition: One independent run (run-1) producing one final verified Rust/Verus
+    file per problem in the 300-problem Lite split.
+  attempt_schedule: All 300 Lite problems sorted by byte size and snake-dealt into
+    15 balanced disjoint batches of 20, solved across 5 concurrent cleanroom batch
+    agents (up to 6 verifier-guided repair attempts per problem), followed by targeted
+    coordinator repair on 4 edge cases (leetcode/lc1925, codeforces/cf688A after matching
+    official vceval.checks.lynette_compatible, leetcode/lc53, and opaque-lemma refactoring
+    of leetcode/lc1438).
+  seeds: []
+  candidate_selection: First candidate passing both lynette compare -t (with official
+    vceval.checks.lynette_compatible) and verus --no-cheating --rlimit 100000 via
+    check_verus.py; for leetcode/lc1438 an opaque-lemma refactor replaced an earlier
+    36.3 s passing proof that panicked under 12-worker load.
+  human_intervention: User initiated and approved the benchmark run and submission;
+    all proof writing, verifier debugging, and scoring were performed autonomously
+    by the AI agent with zero manual proof edits.
+  generation_access:
+    official_positive_tests: No access; testcases were not downloaded or read.
+    official_mutated_tests: No access; testcases were not downloaded or read.
+    reference_code: Provided as part of the official code_spec.rs input for ProofGen
+      (code_spec).
+    reference_specifications: Provided as part of the official code_spec.rs input
+      for ProofGen (code_spec).
+    reference_proofs: 'Strictly isolated: agents had zero access to verified.rs or
+      submissions/.'
+    compiler_and_verus_feedback: Used official lynette compare -t (with vceval.checks.lynette_compatible)
+      and verus --no-cheating --rlimit 100000 through check_verus.py, with every call
+      logged in traces/<family>/<problem>.jsonl.
+    participant_created_tests: None; verification relied solely on Verus and lynette.
+    web_and_other_retrieval: None during proof generation or repair.
+  budget:
+    scope: per problem (batch cap 6 verifier attempts; max 8 including coordinator
+      repair on lc1438)
+    max_internal_candidates: 8
+    max_repair_iterations: 7
+    max_llm_calls: null
+    max_input_tokens: null
+    max_output_tokens: null
+    max_wall_time_seconds: 120
+    measured_usage_path: usage.json
+    total_cost_usd: null
+    cost_notes: null
+    notes: 530 total Verus check attempts across 300 problems (mean 1.77, median 1,
+      max 8; 176/300 passed on first Verus check). 15 batch subagent sessions used
+      370 LLM calls, 2,447,244 uncached input tokens, 34,096,716 cache-read tokens,
+      and 1,261,918 output tokens (exact per-batch breakdown in usage.json).
+benchmark:
+  release: 2026-10.1
+  repository: https://github.com/HIPREL-Group/VeriContest
+  revision: 0fede470992d79acb7b376fa87a25f78a5ce4a0b
+  verifier: verus
+  split: lite
+  problem_count: 300
+  problem_ids_path: problem_ids.txt
+  selection_and_exclusions: Complete declared split; no exclusions.
+  testcases:
+    source: null
+    revision: null
+    archive_sha256: null
+    modifications: Not applicable for ProofGen (code_spec); testcases were not accessed
+      or modified.
+evaluation:
+  protocol_id: null
+  evaluator_source: https://github.com/HIPREL-Group/VeriContest
+  evaluator_revision: d1a02da772a4a74d51c15abe186b6a05c301ef37
+  commands:
+  - benchmarks/verus/.venv/bin/python benchmarks/verus/evaluation/score.py --task
+    ProofGen --input-mode code_spec --split lite --outputs artifacts --out official_eval
+    --workers 12 --artifact-prefix artifacts/
+  verus_version: 0.2026.04.10.01bf489
+  rustc_version: 1.94.0
+  environment: Linux x86-64 (AMD Ryzen 9 7900X3D); Python 3.12.16; Verus 0.2026.04.10.01bf489
+    (toolchain 1.94.0-x86_64-unknown-linux-gnu); lynette built by benchmarks/verus/evaluation/setup_tools.sh
+  resource_limits: 'Verification: 600 s with --no-cheating --rlimit 100000; lynette
+    compare: 30 s'
+  reported_metrics:
+  - automatic_pass=300/300 (100.0%)
+  - verus_pass=300/300
+  - score_py_wall_time_sec=13.5
+  - added_cheat_keywords=0/300
+artifacts:
+  bundle_url: https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd
+  revision: 49919a995303fcc995ed570b2a53e7e42acb7cbd
+  archive_sha256: null
+  availability: public
+  readme_path: README.md
+  results_path: results.jsonl
+  programs_path: artifacts/
+  logs_path: logs/
+  traces_path: traces/
+  traces_url: https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd/traces
+  split_traces_urls: {}
+  missing_records_and_redactions: None. All 300 final programs, 300 official score.py
+    evaluation logs, 300 per-problem attempt/verifier traces, and all 15 batch subagent
+    model+tool transcripts are included unredacted.
+rerun:
+  available: false
+  method: null
+  access_notes: Interactive T3 Code / Antigravity agent workflow; all 300 submitted
+    programs can be independently re-verified in ~15 s using official score.py against
+    the pinned artifact bundle.
+notes: 'First Agent Track ProofGen (code_spec) submission on the full 300-problem
+  VeriContest Lite split: 300/300 (100.0%) verified by unmodified official score.py
+  with --no-cheating --rlimit 100000 and lynette compare -t.'
