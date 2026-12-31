@@ -16,7 +16,7 @@ system:
     (high reasoning effort) in T3 Code / Antigravity harness with iterative lynette
     + verus --no-cheating --rlimit 100000 verifier feedback.
   report_url: null
-  source_url: https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd
+  source_url: https://github.com/offlineartisan/VeriContest/tree/29493e18f857b47e115a935823e6652bd49d2a37
   source_availability: public
   models:
   - id: gemini-4-neon
@@ -71,14 +71,19 @@ experiment:
     max_llm_calls: null
     max_input_tokens: null
     max_output_tokens: null
-    max_wall_time_seconds: 120
+    max_wall_time_seconds: null
     measured_usage_path: usage.json
     total_cost_usd: null
     cost_notes: null
-    notes: 530 total Verus check attempts across 300 problems (mean 1.77, median 1,
-      max 8; 176/300 passed on first Verus check). 15 batch subagent sessions used
-      370 LLM calls, 2,447,244 uncached input tokens, 34,096,716 cache-read tokens,
-      and 1,261,918 output tokens (exact per-batch breakdown in usage.json).
+    notes: No per-problem wall-time limit was enforced; check_verus.py applied a 120 s
+      per-check timeout to Verus (and 30 s per-check to lynette). 530 total Verus check
+      attempts across 300 problems (mean 1.77, median 1, max 8; 176/300 passed on first
+      Verus check). All 15 batch subagent sessions used 370 LLM calls (2,447,244 uncached
+      input tokens, 34,096,716 cache-read tokens, 1,261,918 output tokens), and the
+      coordinator session segment used 56 LLM calls (420,091 uncached input tokens,
+      15,936,584 cache-read tokens, 65,329 output tokens; 46 calls through final verification
+      and official score.py evaluation), for 426 LLM calls total (exact breakdown in
+      usage.json).
 benchmark:
   release: 2026-10.1
   repository: https://github.com/HIPREL-Group/VeriContest
@@ -114,8 +119,8 @@ evaluation:
   - score_py_wall_time_sec=13.5
   - added_cheat_keywords=0/300
 artifacts:
-  bundle_url: https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd
-  revision: 49919a995303fcc995ed570b2a53e7e42acb7cbd
+  bundle_url: https://github.com/offlineartisan/VeriContest/tree/29493e18f857b47e115a935823e6652bd49d2a37
+  revision: 29493e18f857b47e115a935823e6652bd49d2a37
   archive_sha256: null
   availability: public
   readme_path: README.md
@@ -123,11 +128,16 @@ artifacts:
   programs_path: artifacts/
   logs_path: logs/
   traces_path: traces/
-  traces_url: https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd/traces
+  traces_url: https://github.com/offlineartisan/VeriContest/tree/29493e18f857b47e115a935823e6652bd49d2a37/traces
   split_traces_urls: {}
-  missing_records_and_redactions: None. All 300 final programs, 300 official score.py
-    evaluation logs, 300 per-problem attempt/verifier traces, and all 15 batch subagent
-    model+tool transcripts are included unredacted.
+  missing_records_and_redactions: None for VeriContest Lite. All 300 final programs,
+    300 official score.py evaluation logs, 300 per-problem attempt/verifier traces,
+    all 15 untruncated batch subagent transcripts (traces/sessions/batch_01..15.jsonl,
+    1,427 records, 0 truncated), and the untruncated VeriContest Lite coordinator
+    session transcript (traces/sessions/coordinator.jsonl, step_index 587-736, 150
+    records, 0 truncated) are included unredacted; only unrelated earlier/later
+    benchmark tasks from the same multi-benchmark coordinator chat thread (steps
+    0-586 and 737-1171) are omitted from coordinator.jsonl.
 rerun:
   available: false
   method: null
