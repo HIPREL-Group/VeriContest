@@ -116,6 +116,24 @@
     "spec_review_policy_url": "https://github.com/HIPREL-Group/VeriContest/blob/main/leaderboard/SPEC_REVIEW.md"
   },
   {
+    "id": "agent-proofgen-code-spec-2026-10-1",
+    "label": "Agent track · ProofGen (code_spec)",
+    "release": "2026-10.1",
+    "track": "agent",
+    "task": "ProofGen",
+    "input_mode": "code_spec",
+    "policy_url": "https://github.com/HIPREL-Group/VeriContest/blob/d1a02da772a4a74d51c15abe186b6a05c301ef37/benchmarks/verus/evaluation/README.md",
+    "testcases": {
+      "source": "https://huggingface.co/datasets/Gax-c/VeriContest_Tests",
+      "revision": "c6bc601395c094718a66a8888278559e9b9978f3"
+    },
+    "evaluator_revision": "d1a02da772a4a74d51c15abe186b6a05c301ef37",
+    "verus_version": "0.2026.04.10.01bf489",
+    "rustc_version": "1.94.0",
+    "environment": "Linux x86-64; Python 3.13; Verus 0.2026.04.10.01bf489 (toolchain 1.94.0-x86_64-unknown-linux-gnu); lynette built by benchmarks/verus/evaluation/setup_tools.sh",
+    "resource_limits": "Verification: 600 s with --no-cheating --rlimit 100000; lynette compare: 30 s"
+  },
+  {
     "id": "agent-end2end-nl-dafny-2026-10-1",
     "label": "Agent track · End2End (nl) · Dafny",
     "release": "2026-10.1",

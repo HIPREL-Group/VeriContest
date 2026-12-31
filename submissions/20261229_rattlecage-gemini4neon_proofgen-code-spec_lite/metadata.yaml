@@ -94,13 +94,13 @@ benchmark:
   problem_ids_path: problem_ids.txt
   selection_and_exclusions: Complete declared split; no exclusions.
   testcases:
-    source: null
-    revision: null
+    source: https://huggingface.co/datasets/Gax-c/VeriContest_Tests
+    revision: c6bc601395c094718a66a8888278559e9b9978f3
     archive_sha256: null
     modifications: Not applicable for ProofGen (code_spec); testcases were not accessed
       or modified.
 evaluation:
-  protocol_id: null
+  protocol_id: agent-proofgen-code-spec-2026-10-1
   evaluator_source: https://github.com/HIPREL-Group/VeriContest
   evaluator_revision: d1a02da772a4a74d51c15abe186b6a05c301ef37
   commands:
@@ -109,8 +109,8 @@ evaluation:
     --workers 12 --artifact-prefix artifacts/
   verus_version: 0.2026.04.10.01bf489
   rustc_version: 1.94.0
-  environment: Linux x86-64 (AMD Ryzen 9 7900X3D); Python 3.12.16; Verus 0.2026.04.10.01bf489
-    (toolchain 1.94.0-x86_64-unknown-linux-gnu); lynette built by benchmarks/verus/evaluation/setup_tools.sh
+  environment: Linux x86-64; Python 3.13; Verus 0.2026.04.10.01bf489 (toolchain 1.94.0-x86_64-unknown-linux-gnu);
+    lynette built by benchmarks/verus/evaluation/setup_tools.sh
   resource_limits: 'Verification: 600 s with --no-cheating --rlimit 100000; lynette
     compare: 30 s'
   reported_metrics:

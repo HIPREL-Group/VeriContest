@@ -176,6 +176,25 @@
       "verifier": "verus"
     },
     {
+      "id": "agent-proofgen-code-spec-2026-10-1",
+      "label": "Agent track \u00b7 ProofGen (code_spec)",
+      "release": "2026-10.1",
+      "track": "agent",
+      "task": "ProofGen",
+      "input_mode": "code_spec",
+      "policy_url": "https://github.com/HIPREL-Group/VeriContest/blob/d1a02da772a4a74d51c15abe186b6a05c301ef37/benchmarks/verus/evaluation/README.md",
+      "testcases": {
+        "source": "https://huggingface.co/datasets/Gax-c/VeriContest_Tests",
+        "revision": "c6bc601395c094718a66a8888278559e9b9978f3"
+      },
+      "evaluator_revision": "d1a02da772a4a74d51c15abe186b6a05c301ef37",
+      "verus_version": "0.2026.04.10.01bf489",
+      "rustc_version": "1.94.0",
+      "environment": "Linux x86-64; Python 3.13; Verus 0.2026.04.10.01bf489 (toolchain 1.94.0-x86_64-unknown-linux-gnu); lynette built by benchmarks/verus/evaluation/setup_tools.sh",
+      "resource_limits": "Verification: 600 s with --no-cheating --rlimit 100000; lynette compare: 30 s",
+      "verifier": "verus"
+    },
+    {
       "id": "agent-end2end-nl-dafny-2026-10-1",
       "label": "Agent track \u00b7 End2End (nl) \u00b7 Dafny",
       "release": "2026-10.1",
@@ -5210,6 +5229,78 @@
       },
       "entry_url": "https://github.com/HIPREL-Group/VeriContest/tree/main/submissions/20261105_vcg_end2end_dafny",
       "org_url": "https://www.emergence.ai/"
+    },
+    {
+      "id": "20261229_rattlecage-gemini4neon_proofgen-code-spec_lite",
+      "date": "2026-12-29",
+      "benchmark_release": "2026-10.1",
+      "system": "Rattlecage Agent",
+      "release_url": null,
+      "trajectory_availability": "public",
+      "trajectory_url": "https://github.com/offlineartisan/VeriContest/tree/29493e18f857b47e115a935823e6652bd49d2a37/traces",
+      "trajectory_path": "traces/",
+      "split_trajectory_urls": {},
+      "version": "2026-12-29",
+      "team": "offlineartisan",
+      "org": "offlineartisan",
+      "org_logo": null,
+      "models": [
+        "gemini-4-neon"
+      ],
+      "model_names": [
+        "Gemini 4 Neon"
+      ],
+      "track": "agent",
+      "verifier": "verus",
+      "task": "ProofGen",
+      "input_mode": "code_spec",
+      "split": "lite",
+      "problem_count": 300,
+      "protocol_id": "agent-proofgen-code-spec-2026-10-1",
+      "status": "evaluation_checked",
+      "score": 100.0,
+      "split_scores": {
+        "lite": 100.0
+      },
+      "split_problem_counts": {
+        "lite": 300
+      },
+      "rankable": true,
+      "budget": {
+        "scope": "per problem (batch cap 6 verifier attempts; max 8 including coordinator repair on lc1438)",
+        "max_internal_candidates": 8,
+        "max_repair_iterations": 7,
+        "max_llm_calls": null,
+        "max_input_tokens": null,
+        "max_output_tokens": null,
+        "max_wall_time_seconds": null,
+        "measured_usage_path": "usage.json",
+        "total_cost_usd": null,
+        "cost_notes": null,
+        "notes": "No per-problem wall-time limit was enforced; check_verus.py applied a 120 s per-check timeout to Verus (and 30 s per-check to lynette). 530 total Verus check attempts across 300 problems (mean 1.77, median 1, max 8; 176/300 passed on first Verus check). All 15 batch subagent sessions used 370 LLM calls (2,447,244 uncached input tokens, 34,096,716 cache-read tokens, 1,261,918 output tokens), and the coordinator session segment used 56 LLM calls (420,091 uncached input tokens, 15,936,584 cache-read tokens, 65,329 output tokens; 46 calls through final verification and official score.py evaluation), for 426 LLM calls total (exact breakdown in usage.json)."
+      },
+      "avg_cost_usd": null,
+      "cost_problem_count": null,
+      "artifact_url": "https://github.com/offlineartisan/VeriContest/tree/29493e18f857b47e115a935823e6652bd49d2a37",
+      "artifact_availability": "public",
+      "review_url": "https://github.com/HIPREL-Group/VeriContest/blob/main/leaderboard/reports/20261229_rattlecage-gemini4neon_proofgen-code-spec_lite.md",
+      "artifact_origin": "submitter",
+      "rerun_count": 0,
+      "checked_count": 300,
+      "spec_review": "not_required",
+      "component_counts": {
+        "code_tests": {
+          "not_applicable": 300
+        },
+        "verus": {
+          "pass": 300
+        },
+        "spec_tests": {
+          "not_applicable": 300
+        }
+      },
+      "entry_url": "https://github.com/HIPREL-Group/VeriContest/tree/main/submissions/20261229_rattlecage-gemini4neon_proofgen-code-spec_lite",
+      "org_url": null
     }
   ]
 }
